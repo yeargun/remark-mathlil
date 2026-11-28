@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "source_sha256": "b7b3b40a41c467270d0b282ecd7a59f9bd3859e1ef16f203ee6949d2435740e3",
+  "source_sha256": "baad892d9f74ddce3e0c20fd9c7f523e4f0d965f90914f14ec186030caaca95b",
   "inputs": {
     "root": 0,
     "entries": [
@@ -11,7 +11,7 @@
     ],
     "modules": [
       {
-        "path": "/home/azureuser/lilscript-work/wt/remark-mathlil-fix/src/entry.lil",
+        "path": "/Users/yeargun/remark-mathlil/src/entry.lil",
         "bytes": 783,
         "sha256": "a3263087bac7d49e6278c1fb888d5cacf503404f7b2d3da721a357b354f4ac7e",
         "dependencies": [
@@ -23,14 +23,14 @@
         "dynamic_dependencies": []
       },
       {
-        "path": "/home/azureuser/lilscript-work/wt/remark-mathlil-fix/src/host.lil",
+        "path": "/Users/yeargun/remark-mathlil/src/host.lil",
         "bytes": 1633,
         "sha256": "b2649befcadc680c9732bc4bceb78dfb3478588e4ef6fd6dbf2a84d889977db4",
         "dependencies": [],
         "dynamic_dependencies": []
       },
       {
-        "path": "/home/azureuser/lilscript-work/wt/remark-mathlil-fix/src/syntax.lil",
+        "path": "/Users/yeargun/remark-mathlil/src/syntax.lil",
         "bytes": 229,
         "sha256": "d3803becdaf1d4b7242cac74a1445a206a055e48c6a1ab4f61fda9f83cfe6580",
         "dependencies": [
@@ -40,9 +40,9 @@
         "dynamic_dependencies": []
       },
       {
-        "path": "/home/azureuser/lilscript-work/wt/remark-mathlil-fix/src/math-flow.lil",
-        "bytes": 6794,
-        "sha256": "7bb46e02ba7557e2b0e7d6f17497f9561c901c8fff1904c369f623508924d344",
+        "path": "/Users/yeargun/remark-mathlil/src/math-flow.lil",
+        "bytes": 5895,
+        "sha256": "210a8b3fa3f8ee453a864fa106b1217eebeb7054480128ec280e7a8fc80f7f3d",
         "dependencies": [
           1,
           4,
@@ -54,17 +54,16 @@
         "dynamic_dependencies": []
       },
       {
-        "path": "/home/azureuser/lilscript-work/wt/remark-mathlil-fix/src/factory-space.lil",
-        "bytes": 857,
-        "sha256": "968b75e4aa387b2a8a0308c6627a781ff96834f11f315d62b61a55c39fdc57c7",
+        "path": "/Users/yeargun/remark-mathlil/src/factory-space.lil",
+        "bytes": 679,
+        "sha256": "f58ad67a36dd82295b3e3de6f8a76152a5e147ebad75a62c371c84e0ac984000",
         "dependencies": [
-          1,
           5
         ],
         "dynamic_dependencies": []
       },
       {
-        "path": "/home/azureuser/lilscript-work/wt/remark-mathlil-fix/src/util-character.lil",
+        "path": "/Users/yeargun/remark-mathlil/src/util-character.lil",
         "bytes": 356,
         "sha256": "180357d117fec5de5b3226474a8086579d6256e483d3c1250297020fce9c9e78",
         "dependencies": [
@@ -73,30 +72,30 @@
         "dynamic_dependencies": []
       },
       {
-        "path": "/home/azureuser/lilscript-work/wt/remark-mathlil-fix/src/symbol/codes.lil",
+        "path": "/Users/yeargun/remark-mathlil/src/symbol/codes.lil",
         "bytes": 137,
         "sha256": "d01921c0a468164d9ef2adccd857c281feb72cb8e5ef3620130a1a07f836a024",
         "dependencies": [],
         "dynamic_dependencies": []
       },
       {
-        "path": "/home/azureuser/lilscript-work/wt/remark-mathlil-fix/src/symbol/constants.lil",
+        "path": "/Users/yeargun/remark-mathlil/src/symbol/constants.lil",
         "bytes": 70,
         "sha256": "6f2094876a7b873119349002ec2982fd24c37f8615ef1378954f0903c003086a",
         "dependencies": [],
         "dynamic_dependencies": []
       },
       {
-        "path": "/home/azureuser/lilscript-work/wt/remark-mathlil-fix/src/symbol/types.lil",
+        "path": "/Users/yeargun/remark-mathlil/src/symbol/types.lil",
         "bytes": 698,
         "sha256": "2f72da1f2ed2e596f4c9e95506d31aa8f5c4cfd17acef2f64d577d4bd7e407c8",
         "dependencies": [],
         "dynamic_dependencies": []
       },
       {
-        "path": "/home/azureuser/lilscript-work/wt/remark-mathlil-fix/src/math-text.lil",
-        "bytes": 5061,
-        "sha256": "bf580266efbc1df7026b0d0ebfb968279e23bddf1e2737659567cab2da84b288",
+        "path": "/Users/yeargun/remark-mathlil/src/math-text.lil",
+        "bytes": 4664,
+        "sha256": "55084f082b429d3e840e7fc8ec974a42812a54b171bb943c1c9a02780115f5af",
         "dependencies": [
           1,
           5,
@@ -106,7 +105,7 @@
         "dynamic_dependencies": []
       },
       {
-        "path": "/home/azureuser/lilscript-work/wt/remark-mathlil-fix/src/from-markdown.lil",
+        "path": "/Users/yeargun/remark-mathlil/src/from-markdown.lil",
         "bytes": 3294,
         "sha256": "e4ab85e66111143d02fe5a87d7579d857d9ffa47e6b709c0880ab9ef87af5049",
         "dependencies": [
@@ -115,9 +114,9 @@
         "dynamic_dependencies": []
       },
       {
-        "path": "/home/azureuser/lilscript-work/wt/remark-mathlil-fix/src/to-markdown.lil",
-        "bytes": 4428,
-        "sha256": "8d89cbcc5147240fde6d5c564492dd2994dbf39b45587a3d38e756887202691a",
+        "path": "/Users/yeargun/remark-mathlil/src/to-markdown.lil",
+        "bytes": 4069,
+        "sha256": "efd08a03c414206c04f258a1d68608c89e4083cf2ca40d728320f31c714992c5",
         "dependencies": [
           1
         ],
@@ -139,8 +138,8 @@
           "closure": [
             "remark-math.esm.js"
           ],
-          "row": 2075,
-          "raw_row": 5811
+          "row": 2065,
+          "raw_row": 5802
         }
       ],
       "files": [
@@ -168,16 +167,16 @@
           "anchored": true,
           "imports": [],
           "dynamic_imports": [],
-          "bytes": 5811,
-          "codec_bytes": 2075,
-          "sha256": "caf497185c9d4a988acf4813497078fac2f9f8f01fc1f9d1f898fdf4f4c1ae4c"
+          "bytes": 5802,
+          "codec_bytes": 2065,
+          "sha256": "a3a06c9aae510233068513ad040ad333d96d01e5a6948a42481c16215a3814d4"
         }
       ],
       "side_effects": [
         "remark-math.esm.js"
       ],
-      "codec_total": 2075,
-      "rows_total": 2075,
+      "codec_total": 2065,
+      "rows_total": 2065,
       "setters": 0,
       "output": "primary",
       "codec": "brotli",
@@ -193,38 +192,38 @@
         }
       },
       "policy_fingerprint": [
-        195,
-        217,
+        201,
+        45,
+        130,
+        43,
         215,
-        196,
-        135,
-        99,
-        74,
-        51,
-        50,
-        146,
-        48,
-        0,
-        198,
-        227,
-        80,
-        5,
-        66,
-        121,
-        120,
-        3,
-        62,
+        199,
+        164,
+        56,
+        6,
+        115,
+        221,
+        188,
+        145,
+        39,
+        167,
+        17,
+        20,
+        87,
+        61,
+        14,
         224,
-        10,
-        99,
-        112,
-        225,
-        152,
-        59,
-        172,
-        71,
-        228,
-        24
+        230,
+        206,
+        233,
+        242,
+        53,
+        62,
+        153,
+        146,
+        148,
+        64,
+        41
       ]
     },
     {
@@ -238,8 +237,8 @@
           "closure": [
             "remark-math.umd.js"
           ],
-          "row": 2164,
-          "raw_row": 6071
+          "row": 2154,
+          "raw_row": 6009
         }
       ],
       "files": [
@@ -262,16 +261,16 @@
           "anchored": true,
           "imports": [],
           "dynamic_imports": [],
-          "bytes": 6071,
-          "codec_bytes": 2164,
-          "sha256": "b24398dab2ca94c45b6e460165662b725ea101b9fca0a1188fb001e70b3abe4f"
+          "bytes": 6009,
+          "codec_bytes": 2154,
+          "sha256": "52073a3aaddee6f5d57b034f994980f4c16e5a1769d33e08974a2c0e6f2627ac"
         }
       ],
       "side_effects": [
         "remark-math.umd.js"
       ],
-      "codec_total": 2164,
-      "rows_total": 2164,
+      "codec_total": 2154,
+      "rows_total": 2154,
       "setters": 0,
       "output": "browser",
       "codec": "brotli",
@@ -287,38 +286,38 @@
         }
       },
       "policy_fingerprint": [
-        129,
-        36,
-        187,
-        135,
-        69,
-        38,
-        0,
-        214,
-        190,
-        132,
+        8,
+        92,
+        123,
+        95,
+        49,
+        32,
+        126,
+        186,
+        63,
+        109,
+        71,
         42,
-        136,
-        53,
-        156,
-        175,
-        180,
-        58,
-        18,
-        56,
-        255,
-        180,
-        56,
-        76,
-        223,
-        180,
-        29,
-        119,
+        242,
+        94,
+        246,
         216,
-        50,
-        38,
-        220,
-        46
+        141,
+        75,
+        31,
+        238,
+        143,
+        205,
+        211,
+        118,
+        73,
+        135,
+        177,
+        127,
+        115,
+        120,
+        20,
+        109
       ]
     },
     {
@@ -332,8 +331,8 @@
           "closure": [
             "remark-math.cjs"
           ],
-          "row": 2150,
-          "raw_row": 6018
+          "row": 2132,
+          "raw_row": 5954
         }
       ],
       "files": [
@@ -356,16 +355,16 @@
           "anchored": true,
           "imports": [],
           "dynamic_imports": [],
-          "bytes": 6018,
-          "codec_bytes": 2150,
-          "sha256": "8caae5d1922c660b279b2f1ceab2c778d02752cd160946ee812e96a9f7f1900c"
+          "bytes": 5954,
+          "codec_bytes": 2132,
+          "sha256": "347b5a85364d0439cd5d0cb20922b425bb5df97aef4d3fa9ce1bf28e833eef5a"
         }
       ],
       "side_effects": [
         "remark-math.cjs"
       ],
-      "codec_total": 2150,
-      "rows_total": 2150,
+      "codec_total": 2132,
+      "rows_total": 2132,
       "setters": 0,
       "output": "cjs",
       "codec": "brotli",
@@ -381,38 +380,38 @@
         }
       },
       "policy_fingerprint": [
-        131,
-        114,
-        182,
-        94,
-        39,
-        224,
-        169,
-        196,
-        81,
-        159,
-        61,
+        117,
         5,
-        171,
-        246,
-        52,
-        229,
-        128,
-        78,
-        79,
+        242,
+        0,
+        47,
+        26,
+        235,
+        48,
+        154,
+        41,
+        90,
         186,
-        138,
-        215,
-        237,
-        38,
-        170,
-        14,
-        157,
-        76,
-        245,
-        163,
-        93,
-        243
+        87,
+        48,
+        36,
+        72,
+        20,
+        9,
+        117,
+        5,
+        95,
+        45,
+        171,
+        25,
+        55,
+        16,
+        81,
+        44,
+        83,
+        234,
+        116,
+        43
       ]
     }
   ]

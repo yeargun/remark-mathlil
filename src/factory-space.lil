@@ -1,4 +1,3 @@
-import { call1, objGet, undef } from "./host.lil";
 import { markdownSpace } from "./util-character.lil";
 
 export JsValue factorySpace(JsValue effects, JsValue ok, JsValue typ, JsValue max) {
@@ -7,25 +6,23 @@ export JsValue factorySpace(JsValue effects, JsValue ok, JsValue typ, JsValue ma
   if (max.truthy()) {
     limit = JS.number(max) - 1.0;
   }
-  JsValue prefix = undef();
+  JsValue prefix = JS.undefined();
 
-  prefix = JS.method1((JsValue _self, JsValue code) => {
+  prefix = (JsValue code) => {
     if (markdownSpace(code) && size < limit) {
       size = size + 1;
       JS.invoke(effects, "consume", code);
       return prefix;
     }
     JS.invoke(effects, "exit", typ);
-    return JS.call(ok, undef(), code);
-  });
+    return ok(code);
+  };
 
-  JsValue start = JS.method1((JsValue _self, JsValue code) => {
+  return (JsValue code) => {
     if (markdownSpace(code)) {
       JS.invoke(effects, "enter", typ);
-      return JS.call(prefix, undef(), code);
+      return prefix(code);
     }
-    return JS.call(ok, undef(), code);
-  });
-
-  return start;
+    return ok(code);
+  };
 }

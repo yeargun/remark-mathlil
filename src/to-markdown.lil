@@ -30,9 +30,12 @@ string nodeText(JsValue node) {
   return "";
 }
 
-JsValue inlineMathPeek = JS.method0((JsValue _self) => {
-  return "$";
-});
+Regex reHasContent = new Regex("[^ \\r\\n]", "");
+Regex reStartsSpace = new Regex("^[ \\r\\n]", "");
+Regex reEndsSpace = new Regex("[ \\r\\n]$", "");
+Regex reDollarEdge = new Regex("^\\$|\\$$", "");
+
+JsValue inlineMathPeek = () => "$";
 
 export JsValue mathToMarkdown(JsValue options) {
   bool single = singleDollarEnabled(options);
@@ -46,48 +49,32 @@ export JsValue mathToMarkdown(JsValue options) {
     }
     string sequence = "$".repeat(size);
     JsValue exit = JS.invoke(state, "enter", "mathFlow");
-    string value = JS.assume(JS.invoke(tracker, "move", sequence));
+    string value = JS.string(JS.invoke(tracker, "move", sequence));
     JsValue meta = node["meta"];
     if (meta.truthy()) {
       JsValue subexit = JS.invoke(state, "enter", "mathFlowMeta");
       JsValue safeOpts = JS.invoke(Object, "assign", JS.object("after", "\n", "before", value, "encode", JS.array("$")), JS.invoke(tracker, "current"));
-      string safe = JS.assume(JS.invoke(state, "safe", meta, safeOpts));
-      string movedSafe = JS.assume(JS.invoke(tracker, "move", safe));
-      value = value + movedSafe;
-      JS.call(subexit, undef());
+      string safe = JS.string(JS.invoke(state, "safe", meta, safeOpts));
+      value = value + JS.string(JS.invoke(tracker, "move", safe));
+      subexit();
     }
-    string movedLine = JS.assume(JS.invoke(tracker, "move", "\n"));
-    value = value + movedLine;
+    value = value + JS.string(JS.invoke(tracker, "move", "\n"));
     if (raw.length > 0) {
-      string movedRaw = JS.assume(JS.invoke(tracker, "move", raw + "\n"));
-      value = value + movedRaw;
+      value = value + JS.string(JS.invoke(tracker, "move", raw + "\n"));
     }
-    string movedClose = JS.assume(JS.invoke(tracker, "move", sequence));
-    value = value + movedClose;
-    JS.call(exit, undef());
+    value = value + JS.string(JS.invoke(tracker, "move", sequence));
+    exit();
     return value;
   };
 
-  JsValue handleInline = JS.method3((JsValue _self, JsValue node, JsValue _parent, JsValue state) => {
+  JsValue handleInline = (JsValue node, JsValue _parent, JsValue state) => {
     string value = nodeText(node);
-    int size = 1;
-    if (!single) {
-      size = size + 1;
-    }
-    while (true) {
-      string dollars = "\\$".repeat(size);
-      Regex probe = new Regex("(^|[^$])" + dollars + "([^$]|$)", "");
-      if (!probe.test(value)) {
-        break;
-      }
+    int size = if (single) { 1 } else { 2 };
+    while (new Regex("(^|[^$])" + "\\$".repeat(size) + "([^$]|$)", "").test(value)) {
       size = size + 1;
     }
     string sequence = "$".repeat(size);
-    Regex hasContent = new Regex("[^ \\r\\n]", "");
-    Regex startsSpace = new Regex("^[ \\r\\n]", "");
-    Regex endsSpace = new Regex("[ \\r\\n]$", "");
-    Regex dollarEdge = new Regex("^\\$|\\$$", "");
-    if (hasContent.test(value) && (startsSpace.test(value) && endsSpace.test(value) || dollarEdge.test(value))) {
+    if (reHasContent.test(value) && (reStartsSpace.test(value) && reEndsSpace.test(value) || reDollarEdge.test(value))) {
       value = " " + value + " ";
     }
     JsValue unsafe = state["unsafe"];
@@ -111,7 +98,7 @@ export JsValue mathToMarkdown(JsValue options) {
       }
     }
     return sequence + value + sequence;
-  });
+  };
 
   handleInline["peek"] = inlineMathPeek;
 

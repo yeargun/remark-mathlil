@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "package": "@itslil/remark-math",
   "version": "6.0.3",
-  "checkedAt": "2026-10-04T20:05:40.661Z",
-  "compilerSha256": "8ff44fabb92c949e68240ce6541038fd52e2f3c04d1a9ac470031e4238541c3a",
+  "checkedAt": "2026-11-28T12:24:54.011Z",
+  "compilerSha256": "53867299fb54d3d46cfeea0889b202050dac90f85224ed821031d048285465a1",
   "buildReport": "./comparison/package-build-report.json",
-  "packageBuildSeconds": 26.325,
+  "packageBuildSeconds": 13.937,
   "validation": {
     "ok": true,
     "checks": [
@@ -18,7 +18,7 @@
         ],
         "returncode": 0,
         "log": "./comparison/package-validation/test.log",
-        "logSha256": "538239371370cb1615f813e7cb0633bc8d33cccd27e83c0c92df6abd604be20f"
+        "logSha256": "84f86722f0b3bdcc45fad998284c957651ba27c914e899fa14b7bd82a0029b11"
       },
       {
         "suite": "pack",
@@ -29,7 +29,7 @@
         ],
         "returncode": 0,
         "log": "./comparison/package-validation/pack.log",
-        "logSha256": "8df83876e3aae28fb4a890c556852890187802837f7ce0339db73f1c8d450fbd"
+        "logSha256": "bc1d9a55fd19d01a46937ead15d8afe9c3e3e47d6ca24b78a7ba0449030e6c7e"
       }
     ]
   },
@@ -40,7 +40,7 @@
     },
     {
       "path": "src/factory-space.lil",
-      "sha256": "968b75e4aa387b2a8a0308c6627a781ff96834f11f315d62b61a55c39fdc57c7"
+      "sha256": "f58ad67a36dd82295b3e3de6f8a76152a5e147ebad75a62c371c84e0ac984000"
     },
     {
       "path": "src/from-markdown.lil",
@@ -52,11 +52,11 @@
     },
     {
       "path": "src/math-flow.lil",
-      "sha256": "7bb46e02ba7557e2b0e7d6f17497f9561c901c8fff1904c369f623508924d344"
+      "sha256": "210a8b3fa3f8ee453a864fa106b1217eebeb7054480128ec280e7a8fc80f7f3d"
     },
     {
       "path": "src/math-text.lil",
-      "sha256": "bf580266efbc1df7026b0d0ebfb968279e23bddf1e2737659567cab2da84b288"
+      "sha256": "55084f082b429d3e840e7fc8ec974a42812a54b171bb943c1c9a02780115f5af"
     },
     {
       "path": "src/symbol/codes.lil",
@@ -76,7 +76,7 @@
     },
     {
       "path": "src/to-markdown.lil",
-      "sha256": "8d89cbcc5147240fde6d5c564492dd2994dbf39b45587a3d38e756887202691a"
+      "sha256": "efd08a03c414206c04f258a1d68608c89e4083cf2ca40d728320f31c714992c5"
     },
     {
       "path": "src/util-character.lil",
@@ -86,28 +86,28 @@
   "artifacts": [
     {
       "path": "dist/.lilscript/closed.json",
-      "bytes": 6034,
-      "sha256": "ddb50b2ba54e29848906708243753010a69453831dc7cec6f2e463c8d70222ad"
+      "bytes": 5746,
+      "sha256": "4f94907e24c1034f37b80f49c90558aaedbb4a573ed2ba1967f72d6b664daebf"
     },
     {
       "path": "dist/.lilscript/public.json",
-      "bytes": 9645,
-      "sha256": "6c4330652e1d74bc70dfd44e796ffaa525f0b02c20c6d6183d3ef9b048bd5b98"
+      "bytes": 9348,
+      "sha256": "7a4921ce52b742fcc0b8578a1f5803a0967003f92b263352cec5f1d95ce99260"
     },
     {
       "path": "dist/lilscript.manifest.json",
-      "bytes": 7877,
-      "sha256": "ac60ec3b9f33f0e916a4227484a4148c80c8f75eba37249021893b159548c41f"
+      "bytes": 7870,
+      "sha256": "4dedf240a9b2de8aa52f45253b833b8fa0aa70f4523bdec7588e25a8853c90ad"
     },
     {
       "path": "dist/remark-math.cjs",
-      "bytes": 6018,
-      "sha256": "8caae5d1922c660b279b2f1ceab2c778d02752cd160946ee812e96a9f7f1900c"
+      "bytes": 5954,
+      "sha256": "347b5a85364d0439cd5d0cb20922b425bb5df97aef4d3fa9ce1bf28e833eef5a"
     },
     {
       "path": "dist/remark-math.closed.js",
-      "bytes": 5997,
-      "sha256": "a3489e9577f69ef334bfbda93c8ba9a8cb94502a454d7543997fce6e1eb4d2b3"
+      "bytes": 5533,
+      "sha256": "688f152ddc13f1bb2626c8f3a0ae1cc2ab94ab4aabf9e9e55ff34ac1a4b95775"
     },
     {
       "path": "dist/remark-math.d.ts",
@@ -116,18 +116,18 @@
     },
     {
       "path": "dist/remark-math.esm.js",
-      "bytes": 5811,
-      "sha256": "caf497185c9d4a988acf4813497078fac2f9f8f01fc1f9d1f898fdf4f4c1ae4c"
+      "bytes": 5802,
+      "sha256": "a3a06c9aae510233068513ad040ad333d96d01e5a6948a42481c16215a3814d4"
     },
     {
       "path": "dist/remark-math.raw.js",
-      "bytes": 5811,
-      "sha256": "caf497185c9d4a988acf4813497078fac2f9f8f01fc1f9d1f898fdf4f4c1ae4c"
+      "bytes": 5802,
+      "sha256": "a3a06c9aae510233068513ad040ad333d96d01e5a6948a42481c16215a3814d4"
     },
     {
       "path": "dist/remark-math.umd.js",
-      "bytes": 6071,
-      "sha256": "b24398dab2ca94c45b6e460165662b725ea101b9fca0a1188fb001e70b3abe4f"
+      "bytes": 6009,
+      "sha256": "52073a3aaddee6f5d57b034f994980f4c16e5a1769d33e08974a2c0e6f2627ac"
     }
   ],
   "scope": "Checked repository package; independent of npm publication. Main-entry objective comparisons have separate artifacts and timings."

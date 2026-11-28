@@ -3,7 +3,7 @@ import { markdownLineEnding } from "./util-character.lil";
 import { cDollarSign, cSpace } from "./symbol/codes.lil";
 import { tCharacterEscape, tLineEnding, tMathText, tMathTextData, tMathTextPadding, tMathTextSequence, tSpace } from "./symbol/types.lil";
 
-JsValue resolveMathText = JS.method1((JsValue _self, JsValue events) => {
+JsValue resolveMathText = (JsValue events) => {
   JsValue[] eventList = JS.assume(events);
   int tailExitIndex = eventList.length - 4;
   int headEnterIndex = 3;
@@ -43,7 +43,7 @@ JsValue resolveMathText = JS.method1((JsValue _self, JsValue events) => {
     }
   }
   return events;
-});
+};
 
 JsValue previousMathText = JS.method1((JsValue self, JsValue code) => {
   if (!JS.strictEqual(code, cDollarSign)) {
@@ -57,23 +57,23 @@ JsValue previousMathText = JS.method1((JsValue self, JsValue code) => {
 export JsValue mathText(JsValue options) {
   bool single = singleDollarEnabled(options);
 
-  JsValue tokenizeMathText = JS.method3((JsValue _self, JsValue effects, JsValue ok, JsValue nok) => {
+  JsValue tokenizeMathText = (JsValue effects, JsValue ok, JsValue nok) => {
     float sizeOpen = 0.0;
     float size = 0.0;
     JsValue token = undef();
     JsValue between = undef();
 
-    JsValue data = JS.method1((JsValue _s, JsValue code) => {
+    JsValue data = (JsValue code) => {
       if (JS.strictEqual(code, null) || JS.strictEqual(code, cSpace) ||
           JS.strictEqual(code, cDollarSign) || markdownLineEnding(code)) {
         JS.invoke(effects, "exit", tMathTextData);
-        return JS.call(between, undef(), code);
+        return between(code);
       }
       JS.invoke(effects, "consume", code);
       return data;
-    });
+    };
 
-    JsValue sequenceClose = JS.method1((JsValue _s, JsValue code) => {
+    JsValue sequenceClose = (JsValue code) => {
       if (JS.strictEqual(code, cDollarSign)) {
         JS.invoke(effects, "consume", code);
         size = size + 1;
@@ -82,20 +82,20 @@ export JsValue mathText(JsValue options) {
       if (size == sizeOpen) {
         JS.invoke(effects, "exit", tMathTextSequence);
         JS.invoke(effects, "exit", tMathText);
-        return JS.call(ok, undef(), code);
+        return ok(code);
       }
       token["type"] = tMathTextData;
-      return JS.call(data, undef(), code);
-    });
+      return data(code);
+    };
 
-    between = JS.method1((JsValue _s, JsValue code) => {
+    between = (JsValue code) => {
       if (JS.strictEqual(code, null)) {
-        return JS.call(nok, undef(), code);
+        return nok(code);
       }
       if (JS.strictEqual(code, cDollarSign)) {
         token = JS.invoke(effects, "enter", tMathTextSequence);
         size = 0;
-        return JS.call(sequenceClose, undef(), code);
+        return sequenceClose(code);
       }
       if (JS.strictEqual(code, cSpace)) {
         JS.invoke(effects, "enter", tSpace);
@@ -110,31 +110,28 @@ export JsValue mathText(JsValue options) {
         return between;
       }
       JS.invoke(effects, "enter", tMathTextData);
-      return JS.call(data, undef(), code);
-    });
+      return data(code);
+    };
 
-    JsValue sequenceOpen = JS.method1((JsValue _s, JsValue code) => {
+    JsValue sequenceOpen = (JsValue code) => {
       if (JS.strictEqual(code, cDollarSign)) {
         JS.invoke(effects, "consume", code);
         sizeOpen = sizeOpen + 1;
         return sequenceOpen;
       }
       if (sizeOpen < 2 && !single) {
-        return JS.call(nok, undef(), code);
+        return nok(code);
       }
       JS.invoke(effects, "exit", tMathTextSequence);
-      return JS.call(between, undef(), code);
-    });
+      return between(code);
+    };
 
-    JsValue start = JS.method1((JsValue _s, JsValue code) => {
+    return (JsValue code) => {
       JS.invoke(effects, "enter", tMathText);
       JS.invoke(effects, "enter", tMathTextSequence);
-      return JS.call(sequenceOpen, undef(), code);
-    });
+      return sequenceOpen(code);
+    };
+  };
 
-    return start;
-  });
-
-  JsValue construct = JS.object("tokenize", tokenizeMathText, "resolve", resolveMathText, "previous", previousMathText, "name", "mathText");
-  return construct;
+  return JS.object("tokenize", tokenizeMathText, "resolve", resolveMathText, "previous", previousMathText, "name", "mathText");
 }
