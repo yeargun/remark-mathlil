@@ -1,39 +1,25 @@
-import { arrLen, call0, call1, call2, jsString, objGet, push, replaceStr, undef } from "./host.lil";
-
-JsValue classNames(string first, string second) {
-  JsValue names = JS.array();
-  push(names, first);
-  push(names, second);
-  return names;
-}
-
-JsValue textNode(string value) {
-  JsValue node = JS.object();
-  JS.set(node, "type", "text");
-  JS.set(node, "value", value);
-  return node;
-}
+import { arrLen, call0, call1, call2, objGet, push, replaceStr, undef } from "./host.lil";
 
 JsValue enterMathFlow = JS.method1((JsValue self, JsValue token) => {
-  JsValue props = JS.object();
-  JS.set(props, "className", classNames("language-math", "math-display"));
-  JsValue children = JS.array();
-  JsValue code = JS.object();
-  JS.set(code, "type", "element");
-  JS.set(code, "tagName", "code");
-  JS.set(code, "properties", props);
-  JS.set(code, "children", children);
-  JsValue hChildren = JS.array();
-  push(hChildren, code);
-  JsValue data = JS.object();
-  JS.set(data, "hName", "pre");
-  JS.set(data, "hChildren", hChildren);
-  JsValue node = JS.object();
-  JS.set(node, "type", "math");
-  JS.set(node, "meta", null);
-  JS.set(node, "value", "");
-  JS.set(node, "data", data);
-  call2(objGet(self, "enter"), self, node, token);
+  JsValue[] className = ["language-math", "math-display"];
+  JsValue code = JS.object(
+    "type", "element",
+    "tagName", "code",
+    "properties", JS.object("className", className),
+    "children", JS.array()
+  );
+  JsValue[] hChildren = [code];
+  call2(
+    objGet(self, "enter"),
+    self,
+    JS.object(
+      "type", "math",
+      "meta", null,
+      "value", "",
+      "data", JS.object("hName", "pre", "hChildren", hChildren)
+    ),
+    token
+  );
   return undef();
 });
 
@@ -66,35 +52,34 @@ JsValue exitMathFlow = JS.method1((JsValue self, JsValue token) => {
   call1(objGet(self, "exit"), self, token);
   JS.set(node, "value", data);
   JsValue kids = objGet(objGet(objGet(node, "data"), "hChildren")[0], "children");
-  push(kids, textNode(data));
+  push(kids, JS.object("type", "text", "value", data));
   JS.set(objGet(self, "data"), "mathFlowInside", undef());
   return undef();
 });
 
 JsValue enterMathText = JS.method1((JsValue self, JsValue token) => {
-  JsValue hProps = JS.object();
-  JS.set(hProps, "className", classNames("language-math", "math-inline"));
-  JsValue hChildren = JS.array();
-  JsValue data = JS.object();
-  JS.set(data, "hName", "code");
-  JS.set(data, "hProperties", hProps);
-  JS.set(data, "hChildren", hChildren);
-  JsValue node = JS.object();
-  JS.set(node, "type", "inlineMath");
-  JS.set(node, "value", "");
-  JS.set(node, "data", data);
+  JsValue[] className = ["language-math", "math-inline"];
+  JsValue node = JS.object(
+    "type", "inlineMath",
+    "value", "",
+    "data", JS.object(
+      "hName", "code",
+      "hProperties", JS.object("className", className),
+      "hChildren", JS.array()
+    )
+  );
   call2(objGet(self, "enter"), self, node, token);
   call0(objGet(self, "buffer"), self);
   return undef();
 });
 
 JsValue exitMathText = JS.method1((JsValue self, JsValue token) => {
-  string data = jsString(call0(objGet(self, "resume"), self));
+  string data = JS.assume(call0(objGet(self, "resume"), self));
   JsValue stack = objGet(self, "stack");
   JsValue node = stack[arrLen(stack) - 1];
   call1(objGet(self, "exit"), self, token);
   JS.set(node, "value", data);
-  push(objGet(objGet(node, "data"), "hChildren"), textNode(data));
+  push(objGet(objGet(node, "data"), "hChildren"), JS.object("type", "text", "value", data));
   return undef();
 });
 
@@ -107,19 +92,15 @@ JsValue exitMathData = JS.method1((JsValue self, JsValue token) => {
 });
 
 export JsValue mathFromMarkdown() {
-  JsValue enter = JS.object();
-  JS.set(enter, "mathFlow", enterMathFlow);
-  JS.set(enter, "mathFlowFenceMeta", enterMathFlowMeta);
-  JS.set(enter, "mathText", enterMathText);
-  JsValue exit = JS.object();
-  JS.set(exit, "mathFlow", exitMathFlow);
-  JS.set(exit, "mathFlowFence", exitMathFlowFence);
-  JS.set(exit, "mathFlowFenceMeta", exitMathFlowMeta);
-  JS.set(exit, "mathFlowValue", exitMathData);
-  JS.set(exit, "mathText", exitMathText);
-  JS.set(exit, "mathTextData", exitMathData);
-  JsValue extension = JS.object();
-  JS.set(extension, "enter", enter);
-  JS.set(extension, "exit", exit);
-  return extension;
+  return JS.object(
+    "enter", JS.object("mathFlow", enterMathFlow, "mathFlowFenceMeta", enterMathFlowMeta, "mathText", enterMathText),
+    "exit", JS.object(
+      "mathFlow", exitMathFlow,
+      "mathFlowFence", exitMathFlowFence,
+      "mathFlowFenceMeta", exitMathFlowMeta,
+      "mathFlowValue", exitMathData,
+      "mathText", exitMathText,
+      "mathTextData", exitMathData
+    )
+  );
 }

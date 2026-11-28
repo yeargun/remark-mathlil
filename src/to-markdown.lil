@@ -1,7 +1,7 @@
-import { arrLen, call0, call1, call2, codePointAt, indexOfFrom, isNullish, jsString, objGet, objectAssign, push, repeatStr, singleDollarEnabled, undef } from "./host.lil";
+import { arrLen, call0, call1, call2, isNullish, objGet, objectAssign, repeatStr, singleDollarEnabled, undef } from "./host.lil";
 
 int longestStreak(string source, string substring) {
-  int index = indexOfFrom(source, substring, 0);
+  int index = source.indexOf(substring);
   int expected = index;
   int count = 0;
   int max = 0;
@@ -16,7 +16,7 @@ int longestStreak(string source, string substring) {
       count = 1;
     }
     expected = index + step;
-    index = indexOfFrom(source, substring, expected);
+    index = source.indexOf(substring, expected);
   }
   return max;
 }
@@ -48,25 +48,25 @@ export JsValue mathToMarkdown(JsValue options) {
     }
     string sequence = repeatStr("$", size);
     JsValue exit = call1(objGet(state, "enter"), state, "mathFlow");
-    string value = jsString(call1(objGet(tracker, "move"), tracker, sequence));
+    string value = JS.assume(call1(objGet(tracker, "move"), tracker, sequence));
     JsValue meta = objGet(node, "meta");
     if (meta.truthy()) {
       JsValue subexit = call1(objGet(state, "enter"), state, "mathFlowMeta");
-      JsValue encode = JS.array();
-      push(encode, "$");
-      JsValue safeOpts = JS.object();
-      JS.set(safeOpts, "after", "\n");
-      JS.set(safeOpts, "before", value);
-      JS.set(safeOpts, "encode", encode);
+      JsValue[] encode = ["$"];
+      JsValue safeOpts = JS.object("after", "\n", "before", value, "encode", encode);
       objectAssign(safeOpts, call0(objGet(tracker, "current"), tracker));
-      value = value + jsString(call1(objGet(tracker, "move"), tracker, call2(objGet(state, "safe"), state, meta, safeOpts)));
+      string safe = JS.assume(call1(objGet(tracker, "move"), tracker, call2(objGet(state, "safe"), state, meta, safeOpts)));
+      value = value + safe;
       call0(subexit, undef());
     }
-    value = value + jsString(call1(objGet(tracker, "move"), tracker, "\n"));
+    string nl = JS.assume(call1(objGet(tracker, "move"), tracker, "\n"));
+    value = value + nl;
     if (raw.length > 0) {
-      value = value + jsString(call1(objGet(tracker, "move"), tracker, raw + "\n"));
+      string body = JS.assume(call1(objGet(tracker, "move"), tracker, raw + "\n"));
+      value = value + body;
     }
-    value = value + jsString(call1(objGet(tracker, "move"), tracker, sequence));
+    string close = JS.assume(call1(objGet(tracker, "move"), tracker, sequence));
+    value = value + close;
     call0(exit, undef());
     return value;
   });
@@ -77,12 +77,7 @@ export JsValue mathToMarkdown(JsValue options) {
     if (!single) {
       size = size + 1;
     }
-    while (true) {
-      string dollars = repeatStr("\\$", size);
-      Regex probe = new Regex("(^|[^$])" + dollars + "([^$]|$)", "");
-      if (!probe.test(value)) {
-        break;
-      }
+    while (new Regex("(^|[^$])" + repeatStr("\\$", size) + "([^$]|$)", "").test(value)) {
       size = size + 1;
     }
     string sequence = repeatStr("$", size);
@@ -94,14 +89,11 @@ export JsValue mathToMarkdown(JsValue options) {
       value = " " + value + " ";
     }
     JsValue unsafe = objGet(state, "unsafe");
-    int index = -1;
+    int index = 0;
     int n = arrLen(unsafe);
-    while (true) {
-      index = index + 1;
-      if (index >= n) {
-        break;
-      }
+    while (index < n) {
       JsValue pattern = unsafe[index];
+      index = index + 1;
       if (!objGet(pattern, "atBreak").truthy()) {
         continue;
       }
@@ -113,7 +105,7 @@ export JsValue mathToMarkdown(JsValue options) {
         }
         int position = JS.number(objGet(found, "index")).toInt();
         int matchIndex = position;
-        if (codePointAt(value, position) == 10 && position > 0 && codePointAt(value, position - 1) == 13) {
+        if (value.charCodeAt(position) == 10 && position > 0 && value.charCodeAt(position - 1) == 13) {
           position = position - 1;
         }
         value = value.slice(0, position) + " " + value.slice(matchIndex + 1, value.length);
@@ -124,39 +116,16 @@ export JsValue mathToMarkdown(JsValue options) {
 
   JS.set(handleInline, "peek", inlineMathPeek);
 
-  JsValue unsafe = JS.array();
-  JsValue crMeta = JS.object();
-  JS.set(crMeta, "character", "\r");
-  JS.set(crMeta, "inConstruct", "mathFlowMeta");
-  push(unsafe, crMeta);
-  JsValue lfMeta = JS.object();
-  JS.set(lfMeta, "character", "\n");
-  JS.set(lfMeta, "inConstruct", "mathFlowMeta");
-  push(unsafe, lfMeta);
-  JsValue dollarPhrase = JS.object();
-  JS.set(dollarPhrase, "character", "$");
-  if (single) {
-    JS.set(dollarPhrase, "after", undef());
-  } else {
+  JsValue dollarPhrase = JS.object("character", "$", "inConstruct", "phrasing");
+  if (!single) {
     JS.set(dollarPhrase, "after", "\\$");
   }
-  JS.set(dollarPhrase, "inConstruct", "phrasing");
-  push(unsafe, dollarPhrase);
-  JsValue dollarMeta = JS.object();
-  JS.set(dollarMeta, "character", "$");
-  JS.set(dollarMeta, "inConstruct", "mathFlowMeta");
-  push(unsafe, dollarMeta);
-  JsValue dollarBreak = JS.object();
-  JS.set(dollarBreak, "atBreak", true);
-  JS.set(dollarBreak, "character", "$");
-  JS.set(dollarBreak, "after", "\\$");
-  push(unsafe, dollarBreak);
-
-  JsValue handlers = JS.object();
-  JS.set(handlers, "math", handleMath);
-  JS.set(handlers, "inlineMath", handleInline);
-  JsValue extension = JS.object();
-  JS.set(extension, "unsafe", unsafe);
-  JS.set(extension, "handlers", handlers);
-  return extension;
+  JsValue[] unsafe = [
+    JS.object("character", "\r", "inConstruct", "mathFlowMeta"),
+    JS.object("character", "\n", "inConstruct", "mathFlowMeta"),
+    dollarPhrase,
+    JS.object("character", "$", "inConstruct", "mathFlowMeta"),
+    JS.object("atBreak", true, "character", "$", "after", "\\$")
+  ];
+  return JS.object("unsafe", unsafe, "handlers", JS.object("math", handleMath, "inlineMath", handleInline));
 }

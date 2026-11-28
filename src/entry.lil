@@ -1,10 +1,13 @@
-import { ensureList, optionOrEmpty, push, undef } from "./host.lil";
+import { ensureList, isNullish, push, undef } from "./host.lil";
 import { math } from "./syntax.lil";
 import { mathFromMarkdown } from "./from-markdown.lil";
 import { mathToMarkdown } from "./to-markdown.lil";
 
 JsValue remarkMathCall(JsValue self, JsValue options) {
-  JsValue settings = optionOrEmpty(options);
+  JsValue settings = options;
+  if (isNullish(options)) {
+    settings = JS.object();
+  }
   JsValue data = JS.invoke(self, "data");
   push(ensureList(data, "micromarkExtensions"), math(settings));
   push(ensureList(data, "fromMarkdownExtensions"), mathFromMarkdown());
